@@ -1,0 +1,22 @@
+@using BlazorClient.Services
+@inject ThemeService Theme
+
+<button class="btn btn-sm btn-outline-secondary" @onclick="Toggle">
+    Тема: @_current
+</button>
+
+@code {
+    private string _current = "light";
+
+    protected override async Task OnInitializedAsync()
+    {
+        _current = await Theme.GetAsync();
+    }
+
+    private async Task Toggle()
+    {
+        _current = _current == "dark" ? "light" : "dark";
+        await Theme.SetAsync(_current);
+    }
+}
+
